@@ -26,7 +26,9 @@ The trained models are located in outputs/ and are uploaded using git lfs. The t
 
 ## To test the models on the datasets, you can run the following script:
 
-python main_cuneiform.py --ll "iXl,igl_fgg,fgg,fgg,fgg" --ns "32768,16384,8192,4096,2048,1024" --fl "32,32,64,64,64" --dl "1,1,2,2,1" --kl "16,16,16,16,16" --use_nv True --test_batch_size 2 --seed 1 --emb_dims 1024 --eval True --model_path outputs/cuneiform_xl/models/model_last.t7 --dataset cuneiform_xl
+```bash
+uv run main_cuneiform.py --ll "iXl,igl_fgg,fgg,fgg,fgg" --ns "32768,16384,8192,4096,2048,1024" --fl "32,32,64,64,64" --dl "1,1,2,2,1" --kl "16,16,16,16,16" --use_nv True --test_batch_size 2 --seed 1 --emb_dims 1024 --eval True --model_path outputs/cuneiform_xl/models/model_last.t7 --dataset cuneiform_xl
+```
 
 Simply change model_path and dataset to test on different datasets and models. The other parameters are the same as used in the paper.
 
@@ -36,4 +38,10 @@ The network architecture is made modular so that it can easily be modified. It i
 
 ## PointBERT
 
-The PointBERT training will soon be added.
+To test the PointBERT model, first download model weights from [huggingface](https://huggingface.co/datasets/SFXX/ulip/blob/main/ULIP-2/pretrained_models/ULIP-2-PointBERT-8k-xyz-pc-slip_vit_b-objaverse-pretrained.pt) and place it in the bertfils/
+
+You can then run the following script:
+
+```bash
+uv run val_pointbert.py
+```
